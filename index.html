@@ -1,0 +1,660 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="google-site-verification" content="abDRcHpXuo15lOHUoqGYoscF5L2oI9HWMrgiYcn54h8" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9227510465349913"
+     crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090916">
+<title>CREATE AI - Universal Creation Studio</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090916;color:#fff;
+ font-family:Arial,sans-serif;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+header{
+ padding:16px 5%;display:flex;align-items:center;
+ justify-content:space-between;background:#111126;
+ border-bottom:1px solid #29294c;position:sticky;top:0;z-index:10;
+}
+.logo{font-size:23px;font-weight:bold;color:#b18cff}
+.logo span{color:white}
+nav{display:flex;gap:9px;flex-wrap:wrap}
+nav button,.btn{
+ border:0;border-radius:9px;padding:11px 15px;
+ background:#292345;color:white;
+}
+.primary{background:linear-gradient(120deg,#7545ec,#b04de7)}
+.container{width:94%;max-width:1250px;margin:auto}
+.hero{text-align:center;padding:48px 10px 25px}
+.hero h1{font-size:clamp(30px,5vw,49px);margin:10px}
+.gradient{
+ background:linear-gradient(90deg,#a27aff,#ec80e9);
+ -webkit-background-clip:text;color:transparent
+}
+.hero p{color:#aaa;line-height:1.7}
+.panel{
+ background:#141429;border:1px solid #303052;
+ border-radius:15px;padding:20px;margin:18px 0;
+}
+h2{font-size:21px}
+.modes{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));
+ gap:10px;margin:15px 0
+}
+.mode{
+ padding:15px 8px;background:#20203b;border:1px solid #39395e;
+ color:white;border-radius:11px;text-align:center;
+}
+.mode.active{border:1px solid #ae7aff;background:#39245f}
+textarea{
+ width:100%;min-height:145px;resize:vertical;
+ padding:15px;border-radius:11px;background:#090916;
+ border:1px solid #46466b;color:white;outline:none;
+}
+textarea:focus{border-color:#a477ff}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.actions button{padding:12px 17px;border:0;border-radius:9px;color:white}
+.status{color:#c4a8ff;margin-top:12px;white-space:pre-wrap}
+.small{font-size:13px;color:#999}
+#resultSection{display:none}
+#preview{
+ width:100%;height:650px;background:white;border:0;
+ border-radius:10px
+}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.tabs button{background:#292943;color:white;border:0;padding:11px;border-radius:8px}
+.tabs button.active{background:#7545ec}
+pre{
+ white-space:pre-wrap;overflow:auto;max-height:650px;
+ background:#080812;padding:16px;border-radius:10px;
+ color:#c8e6ff;font-size:13px;overflow-wrap:anywhere
+}
+.project{
+ padding:15px;background:#20203b;border-radius:10px;
+ margin:10px 0;display:flex;justify-content:space-between;
+ align-items:center;gap:10px;flex-wrap:wrap
+}
+.project button{padding:8px;border:0;border-radius:7px;background:#6943ba;color:white}
+footer{text-align:center;padding:30px;color:#999;border-top:1px solid #29294c;margin-top:45px}
+footer a{color:#b89aff;margin:8px}
+.hidden{display:none!important}
+button:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:600px){
+ header{padding:12px;align-items:flex-start;gap:10px;flex-direction:column}
+ .panel{padding:14px}
+ #preview{height:500px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">CREATE <span>AI</span></div>
+ <nav>
+  <button onclick="goHome()">Home</button>
+  <button onclick="showProjects()">My Projects</button>
+  <button onclick="showConsole()">Console</button>
+ </nav>
+</header>
+
+<main class="container">
+
+<section class="hero">
+ <h1>Build Anything With <span class="gradient">AI</span></h1>
+ <p>Website, Apps, Games, Software and more.<br>
+ Just describe your idea and CREATE AI will build it.</p>
+</section>
+
+<section id="creator" class="panel">
+
+<h2>Choose Your Creator</h2>
+
+<div class="modes">
+ <button class="mode active" data-mode="website" onclick="selectMode(this)">🌐<br>Website</button>
+ <button class="mode" data-mode="app" onclick="selectMode(this)">📱<br>App</button>
+ <button class="mode" data-mode="game" onclick="selectMode(this)">🎮<br>Game</button>
+ <button class="mode" data-mode="engine" onclick="selectMode(this)">⚙️<br>Game Engine</button>
+ <button class="mode" data-mode="search" onclick="selectMode(this)">🔎<br>Search Engine</button>
+ <button class="mode" data-mode="software" onclick="selectMode(this)">💻<br>Software</button>
+</div>
+
+<h2>Describe Your Project</h2>
+
+<textarea id="prompt" placeholder="Describe your project in 2-4 lines. Example: Create a modern educational website with login, courses, videos, quizzes and responsive design."></textarea>
+
+<div class="actions">
+ <button class="btn primary" id="generateBtn" onclick="createProject()">✨ Generate Project</button>
+ <button class="btn" onclick="document.getElementById('prompt').value=''">Clear</button>
+</div>
+
+<div id="status" class="status">Ready to create your project.</div>
+<div id="providerInfo" class="small"></div>
+
+</section>
+
+<!-- GENERATED PROJECT AREA -->
+
+<section id="resultSection" class="panel">
+
+<h2>🚀 Your Project is Ready</h2>
+<p id="projectName" class="small">Generated Project</p>
+
+<div class="actions">
+ <button class="btn primary" onclick="showPreview()">👁 Live Preview</button>
+ <button class="btn primary" onclick="publishProject()">🌐 Publish</button>
+ <button class="btn" onclick="downloadProject()">⬇ Download</button>
+ <button class="btn" onclick="showCode()">💻 View Code</button>
+ <button class="btn" onclick="saveProject()">💾 Save Project</button>
+</div>
+
+<div id="previewArea" style="margin-top:20px">
+ <h3>Live Preview</h3>
+ <iframe id="preview"
+ sandbox="allow-scripts allow-forms allow-modals allow-popups"
+ title="Generated project preview"></iframe>
+</div>
+
+<div id="codeArea" class="hidden" style="margin-top:20px">
+ <h3>Project Source Code</h3>
+ <pre id="codeOutput"></pre>
+</div>
+
+<div id="publishArea" class="hidden panel">
+ <h3>🌐 Publish Project</h3>
+ <p>Project is ready for deployment.</p>
+ <p id="publishStatus" class="status">
+ Cloudflare deployment connection is required for a public live URL.
+ </p>
+</div>
+
+</section>
+
+<!-- CUSTOMER PROJECT CONSOLE -->
+
+<section id="projectsSection" class="panel hidden">
+ <h2>📁 My Projects</h2>
+ <div id="projectList"></div>
+ <button class="btn" onclick="goHome()">Back to Creator</button>
+</section>
+
+<!-- OWNER / PROJECT CONSOLE -->
+
+<section id="consoleSection" class="panel hidden">
+ <h2>🖥 Project Console</h2>
+
+ <div class="project">
+  <div>
+   <b>CREATE AI Backend</b>
+   <p id="backendStatus" class="small">Checking connection...</p>
+  </div>
+  <button onclick="checkBackend()">Refresh</button>
+ </div>
+
+ <div class="project">
+  <div><b>Saved Projects</b><p id="projectCount" class="small">0</p></div>
+ </div>
+
+ <div class="project">
+  <div><b>Current Project</b><p id="currentProject" class="small">No project loaded</p></div>
+ </div>
+
+ <h3>Activity Logs</h3>
+ <pre id="logs">CREATE AI Console started.</pre>
+
+ <button class="btn" onclick="goHome()">Back to Creator</button>
+</section>
+
+</main>
+
+<footer>
+ <p>© 2026 CREATE AI - Universal Creation</p>
+ <a href="#" onclick="showPolicy('Privacy Policy');return false">Privacy Policy</a>
+ <a href="#" onclick="showPolicy('Terms of Use');return false">Terms of Use</a>
+ <a href="#" onclick="showPolicy('Cookie Policy');return false">Cookie Policy</a>
+</footer>
+
+<script>
+
+// ===================================
+// CONFIGURATION
+// ===================================
+
+const API_URL =
+"https://universalaibackendbacke.yogeshkansal01241.workers.dev/";
+
+let selectedMode = "website";
+let generatedCode = "";
+let generatedName = "";
+let currentProvider = "";
+let currentModel = "";
+
+// ===================================
+// COMMON FUNCTIONS
+// ===================================
+
+function log(message) {
+ const box = document.getElementById("logs");
+ const time = new Date().toLocaleTimeString();
+ box.textContent = "[" + time + "] " + message + "\n" + box.textContent;
+}
+
+function showStatus(message) {
+ document.getElementById("status").textContent = message;
+}
+
+function showPolicy(name) {
+ alert(name + "\n\nCREATE AI Universal Creation");
+}
+
+function goHome() {
+ document.getElementById("creator").classList.remove("hidden");
+ document.getElementById("projectsSection").classList.add("hidden");
+ document.getElementById("consoleSection").classList.add("hidden");
+ document.getElementById("resultSection").style.display =
+ generatedCode ? "block" : "none";
+ window.scrollTo(0,0);
+}
+
+function selectMode(button) {
+ document.querySelectorAll(".mode").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ selectedMode = button.dataset.mode;
+ log("Selected creator: " + selectedMode);
+}
+
+// ===================================
+// BACKEND CONNECTION
+// ===================================
+
+async function checkBackend() {
+ const status = document.getElementById("backendStatus");
+ status.textContent = "Checking...";
+
+ try {
+  const response = await fetch(API_URL, {method:"GET"});
+  if (!response.ok) throw new Error("HTTP " + response.status);
+
+  const data = await response.json();
+
+  status.textContent =
+   "Online | " + (data.version || "Connected");
+
+  log("Backend connected successfully.");
+ } catch(error) {
+  status.textContent = "Connection error: " + error.message;
+  log("Backend error: " + error.message);
+ }
+}
+
+// ===================================
+// AI PROJECT GENERATION
+// ===================================
+
+async function createProject() {
+
+ const prompt = document.getElementById("prompt").value.trim();
+ const button = document.getElementById("generateBtn");
+
+ if (!prompt) {
+  alert("Please enter your project prompt.");
+  return;
+ }
+
+ button.disabled = true;
+ button.textContent = "Creating...";
+ showStatus("AI is planning and creating your project. Please wait...");
+ document.getElementById("providerInfo").textContent = "";
+
+ log("Generation started: " + selectedMode);
+
+ try {
+
+  const response = await fetch(API_URL, {
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    prompt:prompt,
+    mode:selectedMode
+   })
+  });
+
+  const data = await response.json();
+
+  if (!response.ok || data.success === false || data.error) {
+   throw new Error(data.error || "AI generation failed");
+  }
+
+  let code =
+   data.result ||
+   data.content ||
+   data.reply ||
+   data.code ||
+   "";
+
+  if (typeof code === "object" && code !== null) {
+   code = code.code || code.content || code.html || JSON.stringify(code,null,2);
+  }
+
+  code = String(code).trim();
+
+  // Remove Markdown code fences
+  code = code.replace(/^```(?:html)?\s*/i,"");
+  code = code.replace(/\s*```$/,"");
+
+  if (!code) throw new Error("AI returned empty project.");
+
+  generatedCode = code;
+  generatedName = selectedMode + "-project-" + Date.now();
+
+  currentProvider = data.provider || "";
+  currentModel = data.model || "";
+
+  document.getElementById("projectName").textContent = generatedName;
+
+  document.getElementById("providerInfo").textContent =
+   "Generated by " + currentProvider + " | " + currentModel;
+
+  document.getElementById("resultSection").style.display = "block";
+  document.getElementById("previewArea").classList.remove("hidden");
+  document.getElementById("codeArea").classList.add("hidden");
+  document.getElementById("publishArea").classList.add("hidden");
+
+  showPreview();
+
+  showStatus("Project generated successfully!");
+  log("Project generated successfully.");
+
+  document.getElementById("currentProject").textContent = generatedName;
+
+  window.scrollTo({
+   top:document.getElementById("resultSection").offsetTop - 80,
+   behavior:"smooth"
+  });
+
+ } catch(error) {
+
+  showStatus("AI Error: " + error.message);
+  log("Generation failed: " + error.message);
+  alert("AI Error: " + error.message);
+
+ } finally {
+  button.disabled = false;
+  button.textContent = "✨ Generate Project";
+ }
+}
+
+// ===================================
+// LIVE PREVIEW
+// ===================================
+
+function showPreview() {
+
+ if (!generatedCode) {
+  alert("Generate a project first.");
+  return;
+ }
+
+ document.getElementById("previewArea").classList.remove("hidden");
+ document.getElementById("codeArea").classList.add("hidden");
+ document.getElementById("publishArea").classList.add("hidden");
+
+ const frame = document.getElementById("preview");
+ frame.srcdoc = generatedCode;
+
+ log("Live preview opened.");
+}
+
+// ===================================
+// VIEW CODE
+// ===================================
+
+function showCode() {
+
+ if (!generatedCode) return;
+
+ document.getElementById("previewArea").classList.add("hidden");
+ document.getElementById("publishArea").classList.add("hidden");
+ document.getElementById("codeArea").classList.remove("hidden");
+
+ document.getElementById("codeOutput").textContent = generatedCode;
+
+ log("Source code opened.");
+}
+
+// ===================================
+// DOWNLOAD PROJECT
+// ===================================
+
+function downloadProject() {
+
+ if (!generatedCode) {
+  alert("Generate a project first.");
+  return;
+ }
+
+ const blob = new Blob([generatedCode], {
+  type:"text/html;charset=utf-8"
+ });
+
+ const url = URL.createObjectURL(blob);
+ const a = document.createElement("a");
+
+ a.href = url;
+ a.download = (generatedName || "create-ai-project") + ".html";
+
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+
+ log("Project downloaded.");
+}
+
+// ===================================
+// SAVE PROJECT
+// ===================================
+
+function saveProject() {
+
+ if (!generatedCode) return;
+
+ try {
+  let projects = JSON.parse(
+   localStorage.getItem("createAIProjects") || "[]"
+  );
+
+  projects.unshift({
+   name:generatedName,
+   type:selectedMode,
+   date:new Date().toLocaleString(),
+   code:generatedCode,
+   provider:currentProvider,
+   model:currentModel
+  });
+
+  localStorage.setItem(
+   "createAIProjects",
+   JSON.stringify(projects.slice(0,100))
+  );
+
+  alert("Project saved successfully!");
+  log("Project saved.");
+
+ } catch(error) {
+  alert("Storage error: " + error.message);
+ }
+}
+
+// ===================================
+// MY PROJECTS
+// ===================================
+
+function showProjects() {
+
+ document.getElementById("creator").classList.add("hidden");
+ document.getElementById("resultSection").style.display = "none";
+ document.getElementById("consoleSection").classList.add("hidden");
+ document.getElementById("projectsSection").classList.remove("hidden");
+
+ const projects = JSON.parse(
+  localStorage.getItem("createAIProjects") || "[]"
+ );
+
+ document.getElementById("projectCount").textContent = projects.length;
+
+ const list = document.getElementById("projectList");
+ list.innerHTML = "";
+
+ if (!projects.length) {
+  list.textContent = "No saved projects yet.";
+  return;
+ }
+
+ projects.forEach((project,index)=> {
+
+  const div = document.createElement("div");
+  div.className = "project";
+
+  const info = document.createElement("div");
+  const name = document.createElement("b");
+  name.textContent = project.name || "Untitled Project";
+
+  const date = document.createElement("p");
+  date.className = "small";
+  date.textContent = (project.type || "project") + " | " + (project.date || "");
+
+  info.append(name,date);
+
+  const actions = document.createElement("div");
+
+  const open = document.createElement("button");
+  open.textContent = "Open";
+  open.onclick = ()=>openSaved(index);
+
+  const del = document.createElement("button");
+  del.textContent = "Delete";
+  del.onclick = ()=>deleteSaved(index);
+
+  actions.append(open,del);
+  div.append(info,actions);
+  list.append(div);
+ });
+}
+
+function openSaved(index) {
+
+ const projects = JSON.parse(
+  localStorage.getItem("createAIProjects") || "[]"
+ );
+
+ const project = projects[index];
+ if (!project) return;
+
+ generatedCode = project.code || project.file || "";
+ generatedName = project.name || "Saved Project";
+ selectedMode = project.type || "website";
+ currentProvider = project.provider || "";
+ currentModel = project.model || "";
+
+ document.getElementById("projectsSection").classList.add("hidden");
+ document.getElementById("creator").classList.remove("hidden");
+ document.getElementById("resultSection").style.display = "block";
+
+ document.getElementById("projectName").textContent = generatedName;
+ document.getElementById("providerInfo").textContent =
+  "Generated by " + currentProvider + " | " + currentModel;
+
+ showPreview();
+
+ window.scrollTo(0,0);
+ log("Opened saved project: " + generatedName);
+}
+
+function deleteSaved(index) {
+
+ if (!confirm("Delete this project?")) return;
+
+ const projects = JSON.parse(
+  localStorage.getItem("createAIProjects") || "[]"
+ );
+
+ projects.splice(index,1);
+
+ localStorage.setItem("createAIProjects",JSON.stringify(projects));
+
+ showProjects();
+ log("Project deleted.");
+}
+
+// ===================================
+// PUBLISH SYSTEM
+// ===================================
+
+async function publishProject() {
+
+ if (!generatedCode) {
+  alert("Generate a project first.");
+  return;
+ }
+
+ document.getElementById("previewArea").classList.add("hidden");
+ document.getElementById("codeArea").classList.add("hidden");
+ document.getElementById("publishArea").classList.remove("hidden");
+
+ const status = document.getElementById("publishStatus");
+
+ status.textContent =
+  "Your project is ready. Waiting for Cloudflare deployment integration.";
+
+ log("Publish requested.");
+
+ // Actual publishing needs a protected backend endpoint.
+ // Do not put Cloudflare API tokens in this frontend.
+
+ status.textContent =
+  "Publish API is not connected yet. Connect a secure Cloudflare Pages deployment endpoint in your Worker to create a real public URL.";
+}
+
+// ===================================
+// CONSOLE
+// ===================================
+
+function showConsole() {
+
+ document.getElementById("creator").classList.add("hidden");
+ document.getElementById("resultSection").style.display = "none";
+ document.getElementById("projectsSection").classList.add("hidden");
+ document.getElementById("consoleSection").classList.remove("hidden");
+
+ const projects = JSON.parse(
+  localStorage.getItem("createAIProjects") || "[]"
+ );
+
+ document.getElementById("projectCount").textContent = projects.length;
+
+ checkBackend();
+ window.scrollTo(0,0);
+}
+
+// ===================================
+// STARTUP
+// ===================================
+
+window.addEventListener("load",()=> {
+ checkBackend();
+ log("CREATE AI Studio v6.0 ready.");
+});
+
+</script>
+
+</body>
+</html>
